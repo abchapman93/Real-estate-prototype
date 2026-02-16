@@ -1,0 +1,11 @@
+<nav class="site-nav">
+    <div class="container site-nav__inner">
+        <a href="{{ url_for('main.index') }}" class="site-nav__logo">Real Estate Magazine</a>
+        <ul class="site-nav__links">
+            <li><a href="{{ url_for('main.index') }}">Home</a></li>
+            <li><a href="{{ url_for('dashboard.dashboard') }}">Dashboard</a></li>
+            <li><a href="{{ url_for('explorer.explorer') }}">Explorer</a></li>
+            <li><a href="{{ url_for('blog.feed') }}">Blog</a></li>
+        </ul>
+    </div>
+</nav>

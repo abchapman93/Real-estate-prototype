@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+
+{% block title %}{{ article.title }} - {{ site_name }}{% endblock %}
+{% block meta_description %}{{ article.excerpt }}{% endblock %}
+{% block og_title %}{{ article.title }}{% endblock %}
+{% block og_description %}{{ article.excerpt }}{% endblock %}
+{% block og_type %}article{% endblock %}
+{% block og_url %}{{ site_url }}/articles/{{ article.slug }}{% endblock %}
+{% block tw_title %}{{ article.title }}{% endblock %}
+{% block tw_description %}{{ article.excerpt }}{% endblock %}
+{% block canonical %}{{ site_url }}/articles/{{ article.slug }}{% endblock %}
+
+{% block jsonld %}
+<script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "NewsArticle",
+    "headline": "{{ article.title }}",
+    "description": "{{ article.excerpt }}",
+    "author": {
+        "@type": "Person",
+        "name": "{{ article.author }}"
+    },
+    "datePublished": "{{ article.date }}",
+    "publisher": {
+        "@type": "Organization",
+        "name": "{{ site_name }}"
+    },
+    "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "{{ site_url }}/articles/{{ article.slug }}"
+    }
+}
+</script>
+{% endblock %}
+
+{% block content %}
+<article class="article-detail">
+    <header class="article-header">
+        <span class="category-tag category-tag--{{ article.category_class }}">{{ article.category }}</span>
+        <h1>{{ article.title }}</h1>
+        <p class="subtitle">{{ article.subtitle }}</p>
+        <div class="article-meta">
+            <span class="author">By {{ article.author }}</span>
+            <time datetime="{{ article.date }}">{{ article.date_display }}</time>
+        </div>
+    </header>
+
+    <div class="article-body">
+        {{ article.body | safe }}
+    </div>
+</article>
+{% endblock %}

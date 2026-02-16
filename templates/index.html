@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+
+{% block title %}{{ site_name }} - Real Estate News & Analysis{% endblock %}
+{% block meta_description %}In-depth reporting on housing markets, mortgage rates, real estate policy, and market trends. Data-driven analysis for buyers, sellers, and investors.{% endblock %}
+
+{% block content %}
+<div class="container">
+    <!-- Hero Article -->
+    <section class="hero-section">
+        <article class="hero-tile">
+            <a href="{{ url_for('articles.article_detail', slug=hero.slug) }}">
+                <span class="category-tag category-tag--{{ hero.category_class }}">{{ hero.category }}</span>
+                <h1>{{ hero.title }}</h1>
+                <p class="subtitle">{{ hero.subtitle }}</p>
+                <p class="excerpt">{{ hero.excerpt }}</p>
+                <footer class="tile-meta">
+                    <span class="author">{{ hero.author }}</span>
+                    <time datetime="{{ hero.date }}">{{ hero.date_display }}</time>
+                </footer>
+            </a>
+        </article>
+    </section>
+
+    <!-- Article Grid -->
+    <section class="article-grid">
+        {% for article in tiles %}
+        <article class="article-tile">
+            <a href="{{ url_for('articles.article_detail', slug=article.slug) }}">
+                <span class="category-tag category-tag--{{ article.category_class }}">{{ article.category }}</span>
+                <h2>{{ article.title }}</h2>
+                <p class="excerpt">{{ article.excerpt }}</p>
+                <footer class="tile-meta">
+                    <span class="author">{{ article.author }}</span>
+                    <time datetime="{{ article.date }}">{{ article.date_display }}</time>
+                </footer>
+            </a>
+        </article>
+        {% endfor %}
+    </section>
+</div>
+
+<!-- Data Callout -->
+<section class="data-callout">
+    <div class="container">
+        <h2>Market Data</h2>
+        <p>Explore national housing trends and county-level data powered by Zillow Research.</p>
+        <div class="callout-links">
+            <a href="{{ url_for('dashboard.dashboard') }}" class="btn btn--primary">Dashboard</a>
+            <a href="{{ url_for('explorer.explorer') }}" class="btn btn--secondary">Data Explorer</a>
+        </div>
+    </div>
+</section>
+
+<!-- Blog Feed -->
+<div class="container">
+    {% if posts %}
+    <section class="blog-feed">
+        <h2>Latest Blog Posts</h2>
+        {% for post in posts %}
+        <article class="blog-preview">
+            <h3><a href="{{ url_for('blog.post_detail', post_id=post.id) }}">{{ post.title }}</a></h3>
+            <time datetime="{{ post.created_at }}">{{ post.created_at }}</time>
+            <p>{{ post.body[:200] }}{% if post.body|length > 200 %}...{% endif %}</p>
+        </article>
+        {% endfor %}
+    </section>
+    {% endif %}
+</div>
+{% endblock %}

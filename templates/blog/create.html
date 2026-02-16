@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+
+{% block title %}Write a Post - {{ site_name }}{% endblock %}
+
+{% block content %}
+<div class="blog-form-section">
+    <h1>Write a Blog Post</h1>
+
+    <form method="POST" action="{{ url_for('blog.create') }}">
+        <div class="form-group">
+            <label for="title">Post Title</label>
+            <input type="text" id="title" name="title" placeholder="Enter your post title" required>
+        </div>
+        <div class="form-group">
+            <label for="body">Post Body</label>
+            <textarea id="body" name="body" placeholder="Write your analysis here..." required></textarea>
+        </div>
+        <button type="submit" class="btn btn--primary">Publish</button>
+    </form>
+</div>
+{% endblock %}

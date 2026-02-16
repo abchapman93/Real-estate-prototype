@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+
+{% block title %}{{ post.title }} - {{ site_name }}{% endblock %}
+{% block meta_description %}{{ post.body[:160] }}{% endblock %}
+
+{% block content %}
+<div class="blog-post-detail">
+    <h1>{{ post.title }}</h1>
+    <time datetime="{{ post.created_at }}">{{ post.created_at }}</time>
+    <div class="post-body">{{ post.body }}</div>
+</div>
+{% endblock %}

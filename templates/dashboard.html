@@ -1,0 +1,89 @@
+{% extends "base.html" %}
+
+{% block title %}Housing Market Dashboard - {{ site_name }}{% endblock %}
+{% block meta_description %}Interactive national housing market dashboard with home value and rental price trends, powered by Zillow Research data.{% endblock %}
+
+{% block content %}
+<div class="container dashboard-section">
+    <h1>Housing Market Dashboard</h1>
+    <p>National trends over the last 12 months, powered by Zillow Research data.</p>
+
+    <!-- Trend Charts -->
+    <div class="chart-row">
+        <div class="chart-container">
+            <h3>Home Values</h3>
+            <div id="chart-home"></div>
+        </div>
+        <div class="chart-container">
+            <h3>Rental Prices</h3>
+            <div id="chart-rent"></div>
+        </div>
+    </div>
+
+    <!-- Top Movers Tables -->
+    <h2>Largest Annual Changes in Home Prices</h2>
+    <div class="tables-row">
+        <div class="table-section">
+            <h3>Top 5 Largest Increases</h3>
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>County</th>
+                        <th>State</th>
+                        <th>12mo Ago</th>
+                        <th>Current</th>
+                        <th>Change</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for row in gainers %}
+                    <tr>
+                        <td>{{ row.county }}</td>
+                        <td>{{ row.state }}</td>
+                        <td>{{ row.price_then }}</td>
+                        <td>{{ row.price_now }}</td>
+                        <td class="positive">{{ row.pct_display }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        <div class="table-section">
+            <h3>Top 5 Largest Decreases</h3>
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>County</th>
+                        <th>State</th>
+                        <th>12mo Ago</th>
+                        <th>Current</th>
+                        <th>Change</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for row in losers %}
+                    <tr>
+                        <td>{{ row.county }}</td>
+                        <td>{{ row.state }}</td>
+                        <td>{{ row.price_then }}</td>
+                        <td>{{ row.price_now }}</td>
+                        <td class="negative">{{ row.pct_display }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="https://cdn.plot.ly/plotly-2.35.0.min.js" charset="utf-8"></script>
+<script>
+    var chartHome = {{ chart_home | safe }};
+    var chartRent = {{ chart_rent | safe }};
+    var layout = {responsive: true, margin: {t: 30, r: 20, b: 40, l: 60}};
+    Plotly.newPlot('chart-home', chartHome.data, Object.assign({}, chartHome.layout, layout));
+    Plotly.newPlot('chart-rent', chartRent.data, Object.assign({}, chartRent.layout, layout));
+</script>
+{% endblock %}

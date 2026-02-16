@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+
+{% block title %}Data Explorer - {{ site_name }}{% endblock %}
+{% block meta_description %}Explore county-level housing and rental data. Filter by state, county, and date range to view interactive market trends.{% endblock %}
+
+{% block content %}
+<div class="container explorer-section">
+    <h1>Data Explorer</h1>
+
+    <div class="explorer-layout">
+        <!-- Filters Sidebar -->
+        <aside class="explorer-filters">
+            <h3>Filters</h3>
+
+            <div class="filter-group">
+                <label for="start-date">Start Date</label>
+                <input type="date" id="start-date" value="{{ default_start }}" min="{{ min_date }}" max="{{ max_date }}">
+            </div>
+
+            <div class="filter-group">
+                <label for="end-date">End Date</label>
+                <input type="date" id="end-date" value="{{ max_date }}" min="{{ min_date }}" max="{{ max_date }}">
+            </div>
+
+            <div class="filter-group">
+                <label for="state-filter">States <small>(hold Ctrl/Cmd to multi-select)</small></label>
+                <select id="state-filter" multiple>
+                    {% for state in states %}
+                    <option value="{{ state }}">{{ state }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="filter-group">
+                <label for="county-filter">Counties <small>(select states first)</small></label>
+                <select id="county-filter" multiple>
+                </select>
+            </div>
+
+            <button class="btn btn--primary" id="apply-filters" style="width:100%">Apply Filters</button>
+        </aside>
+
+        <!-- Charts Area -->
+        <div class="explorer-charts">
+            <div id="explorer-info" class="explorer-info">
+                Select at least one state or county from the sidebar, then click Apply Filters.
+            </div>
+
+            <div id="explorer-warning" class="explorer-warning" style="display:none"></div>
+            <div id="loading" class="loading-spinner">Loading data...</div>
+
+            <div id="home-chart-section" style="display:none">
+                <h2>Home Value Trends</h2>
+                <div id="home-chart"></div>
+            </div>
+
+            <div id="rent-chart-section" style="display:none">
+                <h2>Rental Price Trends</h2>
+                <div id="rent-chart"></div>
+            </div>
+
+            <div id="no-rental-data" class="explorer-info" style="display:none">
+                No rental data available for the selected counties and date range.
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="https://cdn.plot.ly/plotly-2.35.0.min.js" charset="utf-8"></script>
+<script src="{{ url_for('static', filename='js/explorer.js') }}"></script>
+{% endblock %}
